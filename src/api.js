@@ -3,7 +3,8 @@ import keycloak from './keycloak';
 import Swal from 'sweetalert2'; // Importando a biblioteca visual
 
 const api = axios.create({
-  baseURL: 'http://localhost:8081/api/v1', 
+  // Lê dinamicamente o valor injetado pelo Vite
+  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081/api/v1',
 });
 
 // Variável global para travar múltiplas chamadas do alerta
